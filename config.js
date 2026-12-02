@@ -4,8 +4,9 @@
 
 /* Atölye satırı: S(gün, "Gün adı", "saat", "yer", "özel atölye teması")
    Gün sayısı (d) sayesinde tarihi geçen atölyeler sitede otomatik gizlenir. */
+var AY = "Aralık"; /* atölye takviminin ayı — her ay güncelleyin */
 function S(d, dayName, time, place, topic) {
-  return { d: d, date: d + " Kasım " + dayName, time: time, place: place, topic: topic || "" };
+  return { d: d, date: d + " " + AY + " " + dayName, time: time, place: place, topic: topic || "" };
 }
 
 window.THERMOMIX_CONFIG = {
@@ -18,29 +19,33 @@ window.THERMOMIX_CONFIG = {
      danışman otomatik seçili olur (QR kodu ve danışman linkiyle aynı yöntem). */
   advisorRef: "TM048014@ZEYNEP_DEMİR",
   advisorStoreUrl: "https://thermomix.vorwerk.com.tr/pages/storepoint-turkiye/id_TM048014?ref={REF}",
+  /* Vorwerk online mağaza (aksesuar, yedek parça, kitaplar) — danışman ref'iyle */
+  shopUrl: "https://thermomix.vorwerk.com.tr/collections/e-magaza?ref={REF}",
+  /* Cookidoo® mobil uygulamaları (@thermomixtr Linktree) */
+  cookidooIosUrl: "https://apps.apple.com/tr/app/official-cookidoo-app/id714004506?l=tr",
+  cookidooAndroidUrl: "https://play.google.com/store/apps/details?id=com.vorwerk.cookidoo",
 
   /* ---- KAMPANYALI MODELLER (satın alma) ----
      Satın almak için bu resmi kampanya sayfalarına gidilir.
      {REF} yerine advisorRef, {ID} yerine advisorId otomatik konur. */
   models: [
     {
-      sku: "TM7 + Karıştırma Kabı",
-      name: "Thermomix® TM7 + Thermomix® Karıştırma Kabı",
-      tag: "KASIM FIRSATI · İÇİNİZİ ISITAN FIRSAT",
-      oldPrice: "105.980,00 TL",
-      price: "95.990,00 TL",
-      /* Taksit vurgusu: aylık tutar bu ikisinden otomatik hesaplanır.
-         installmentBase = vade farksız taksite giren tutar (TM7 fiyatı). */
-      installments: 9,
+      sku: "TM7",
+      name: "Thermomix® TM7",
+      tag: "ARALIK · YILIN SON FIRSATI",
+      price: "89.990,00 TL",
+      /* Taksit vurgusu: aylık tutar bu ikisinden otomatik hesaplanır. */
+      installments: 6,
       installmentBase: "89.990,00 TL",
-      image: "img/tm7-detail.png",
+      image: "img/tm7-side.png",
       includes: [
-        "Thermomix® TM7 — vade farksız 9 taksitle 89.990₺ (9.998,89₺/ay)",
-        "Thermomix® Karıştırma Kabı — kupon koduyla 6.000₺ (liste: 15.990₺ · 9.990₺ tasarruf)",
+        "Thermomix® TM7 — vade farksız 6 taksitle 89.990 ₺ (14.998,33 ₺/ay)",
+        "1. seçenek: Termal Servis Kâsesi + 3 yıl uzatılmış garanti, kuponla 990 ₺ (12.780 ₺ yerine)",
+        "2. seçenek: TM7 Spatula, Bıçak Kapağı ve Soyucu + 3 yıl uzatılmış garanti, kuponla 990 ₺ (12.970 ₺ yerine)",
         "Daha önce yıllık abonelik almamış hesaplara 3 ay ücretsiz Cookidoo®",
         "KDV dahil · ücretsiz kargo"
       ],
-      details: "Kampanya 1 – 30 Kasım 2026 tarihleri arasında geçerlidir. Bağımsız Thermomix® danışmanlarının tanıtımlarından en az birine katılıp aynı tarihlerde Thermomix® TM7 satın alanlara, 15.990₺ değerindeki Thermomix® Karıştırma Kabı size özel kupon koduyla 6.000₺! TM7 vade farksız 9 taksitle 89.990₺'dir (9.998,89₺/ay). Daha önce yıllık Cookidoo® aboneliği satın almamış hesaplara 3 aylık Cookidoo® üyeliği ücretsiz; süre, üyeliğin cihazdan aktive edildiği tarihte başlar. Satın alma sırasında danışmanınızı belirtmeniz zorunludur. Kampanya toplam 2.500 adet TM7 ile sınırlıdır, başka kampanyalarla birleştirilemez; kupon yalnızca Karıştırma Kabı alımında kullanılır, nakde çevrilemez.",
+      details: "Kampanya 1 – 31 Aralık 2026 tarihleri arasında geçerlidir. Bağımsız Thermomix® danışmanlarının tanıtımlarından en az birine katılıp aynı tarihlerde Thermomix® TM7 satın alanlar iki seçenekten birini tercih eder: Termal Servis Kâsesi ve +3 Yıl Garanti (12.780 ₺ yerine kuponla 990 ₺) ya da TM7 Spatula, Bıçak Kapağı ve Soyucu ile +3 Yıl Garanti (12.970 ₺ yerine kuponla 990 ₺). TM7 vade farksız 6 taksitle 89.990 ₺'dir. Daha önce yıllık Cookidoo® aboneliği almamış hesaplara 3 aylık Cookidoo® üyeliği ücretsizdir. Kampanya toplam 2.000 adet TM7 ile sınırlıdır, başka kampanyalarla birleştirilemez.",
       url: "https://thermomix.vorwerk.com.tr/products/thermomix-tm7?ref={REF}"
     }
   ],
@@ -66,10 +71,10 @@ window.THERMOMIX_CONFIG = {
   /* ---- Sosyal medya & iletişim ---- */
   instagramUrl: "https://instagram.com/thermozeyno",
   instagramDmUrl: "https://ig.me/m/thermozeyno",
-  instagramMessage: "Merhaba Zeynep Hanım, Kasım ayı Thermomix TM7 ve Karıştırma Kabı kampanyası hakkında bilgi almak istiyorum 🙂",
+  instagramMessage: "Merhaba Zeynep Hanım, Aralık ayı Thermomix TM7 kampanyası hakkında bilgi almak istiyorum 🙂",
   youtubeUrl: "https://www.youtube.com/@thermozeyno",
   whatsappNumber: "905464022099",
-  whatsappMessage: "Merhaba Zeynep Hanım, Kasım ayı Thermomix TM7 ve Karıştırma Kabı kampanyası hakkında bilgi almak istiyorum 🙂",
+  whatsappMessage: "Merhaba Zeynep Hanım, Aralık ayı Thermomix TM7 kampanyası hakkında bilgi almak istiyorum 🙂",
   email: "",
 
   gaMeasurementId: "G-65HE3LLNSQ",
@@ -94,7 +99,7 @@ window.THERMOMIX_CONFIG = {
     sourceUrl: "https://www.instagram.com/p/DfPihf2jgJn/"
   },
 
-  careerApplyUrl: "https://thermomix.vorwerk.com.tr/pages/join-us",
+  careerApplyUrl: "https://thermomix.vorwerk.com.tr/pages/danismani-olun",
 
   manuals: [
     { title: "Thermomix® TM7 Kullanım Kılavuzu", url: "https://thermomix.vorwerk.com.tr/tr/tr/c/dam-home/products/thermomix/FINAL_print_TR_11008_V1.0_CoSy_API_20241213.pdf" },
@@ -111,14 +116,16 @@ window.THERMOMIX_CONFIG = {
     intervalMs: 5000,        // slaytlar arası süre
     /* Her slayt: görsel + kısa metin. Görsele tıklayınca "link" adresine gider. */
     slides: [
-      { image: "img/kampanya-kasim.jpg", alt: "Kasım kampanyası afişi: TM7 vade farksız 9 taksit, Karıştırma Kabı 6.000 TL",
-        tag: "Kasım kampanyası", title: "Karıştırma Kabı 6.000 ₺", text: "15.990 ₺ yerine, TM7 alanlara kuponla", link: "#kampanya" },
+      { image: "img/kampanya-aralik-kase.jpg", alt: "Aralık kampanyası afişi: Termal Servis Kâsesi ve +3 yıl garanti 990 TL",
+        tag: "Aralık · 1. seçenek", title: "Termal Servis Kâsesi + 3 yıl garanti 990 ₺", text: "12.780 ₺ yerine, TM7 alanlara kuponla", link: "#kampanya" },
+      { image: "img/kampanya-aralik-spatula.jpg", alt: "Aralık kampanyası afişi: TM7 Spatula, Bıçak Kapağı ve Soyucu ile +3 yıl garanti 990 TL",
+        tag: "Aralık · 2. seçenek", title: "Spatula, Bıçak Kapağı ve Soyucu + 3 yıl garanti 990 ₺", text: "12.970 ₺ yerine, TM7 alanlara kuponla", link: "#kampanya" },
       { image: "img/tm7-detail.png", alt: "Thermomix TM7 mutfak masasında",
-        tag: "Vade farksız", title: "9 taksitle ayda 9.999 ₺", text: "Toplam 89.990 ₺ · KDV dahil, ücretsiz kargo", link: "#satin-al" },
+        tag: "Vade farksız", title: "6 taksitle ayda 14.998 ₺", text: "Toplam 89.990 ₺ · KDV dahil, ücretsiz kargo", link: "#satin-al" },
       { image: "img/tm7-kitchen.jpg", alt: "Thermomix TM7 akşam ışığında mutfakta",
-        tag: "Ücretsiz", title: "Kasım tadım ve tanıtım atölyeleri", text: "16 bölgede tarihler ve tanıtım evleri", link: "#atolyeler" },
+        tag: "Ücretsiz", title: "Aralık tadım ve tanıtım atölyeleri", text: "15 bölgede tarihler ve tanıtım evleri", link: "#atolyeler" },
       { image: "img/tm7-side.png", alt: "Thermomix TM7 ürün fotoğrafı", fit: "contain",
-        tag: "4U Kazanç Programı", title: "4 satışta TM7'niz ücretsiz", text: "31 Aralık'a kadar uzatıldı", link: "danisman-ol.html" }
+        tag: "4U Kazanç Programı", title: "4 satışta TM7'niz ücretsiz", text: "Son gün 31 Aralık", link: "danisman-ol.html" }
     ]
   },
 
@@ -138,61 +145,66 @@ window.THERMOMIX_CONFIG = {
   showroomPhone: "+90 850 255 3000",
   showroomSourceUrl: "https://thermomix.vorwerk.com.tr/pages/vorwerk-stores",
 
-  /* ---- ÜCRETSİZ TANITIM ATÖLYELERİ (Kasım 2026) ----
-     Kaynak: @thermomixtr "Kasım Ayı Thermomix® Atölyeleri" paylaşımı.
+  /* ---- ÜCRETSİZ TANITIM ATÖLYELERİ (Aralık 2026) ----
+     Kaynak: @thermomixtr Linktree'deki resmî kayıt formları (Google Forms).
      year/month: tarihi geçen satırların otomatik gizlenmesi için (month: 1-12). */
   workshops: {
     year: 2026,
-    month: 11,
-    monthLabel: "Kasım",
-    note: "Şehrinizi seçin, uygun tarihi bulun ve ücretsiz TM7 Tadım & Tanıtım Atölyesinde yerinizi ayırın.",
+    month: 12,
+    monthLabel: "Aralık",
+    note: "Şehrinizi seçin, uygun tarihi bulun ve ücretsiz TM7 Tadım & Tanıtım Buluşmasında yerinizi ayırın.",
     directoryUrl: "https://linktr.ee/thermomixtr",
-    storyUrl: "https://www.instagram.com/p/DfWbBmnju14/",
+    storyUrl: "https://www.instagram.com/thermomixtr/",
     locations: [
       {
         city: "İstanbul Anadolu 1",
-        region: "Suadiye · Maltepe · Üsküdar · Beykoz · Ümraniye · Çekmeköy",
+        region: "Suadiye Tanıtım Evi · Üsküdar · Maltepe · Beykoz · Ümraniye · Çekmeköy · Zoom",
         formUrl: "https://forms.gle/zdNZ46PWth6r72cu7",
         sessions: [
-          S(3, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(3, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
-          S(5, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(7, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(10, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(10, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
-          S(12, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(12, "Perşembe", "12.00", "Maltepe Tanıtım & Tadım Atölyesi"),
-          S(14, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(17, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(17, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
-          S(18, "Çarşamba", "12.00", "Üsküdar Tanıtım & Tadım Atölyesi"),
-          S(18, "Çarşamba", "21.00", "Online · Zoom", "Online Yemek Atölyesi"),
-          S(19, "Perşembe", "12.00", "Beykoz Tanıtım & Tadım Atölyesi"),
-          S(19, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(21, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(24, "Salı", "12.00", "Ümraniye Tanıtım & Tadım Atölyesi"),
-          S(24, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(24, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
-          S(25, "Çarşamba", "12.00", "Çekmeköy Tanıtım & Tadım Atölyesi"),
-          S(26, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
-          S(28, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi")
+          S(1, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(1, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
+          S(3, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(5, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(8, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(8, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
+          S(9, "Çarşamba", "12.00 – 15.00", "Üsküdar"),
+          S(10, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(12, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(15, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(15, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
+          S(16, "Çarşamba", "12.00 – 15.00", "Maltepe"),
+          S(16, "Çarşamba", "20.00 – 21.00", "Online · Zoom"),
+          S(17, "Perşembe", "12.00 – 15.00", "Beykoz"),
+          S(17, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(19, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(22, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(22, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi"),
+          S(23, "Çarşamba", "12.00 – 15.00", "Ümraniye"),
+          S(23, "Çarşamba", "20.00 – 21.00", "Online · Zoom"),
+          S(24, "Perşembe", "12.00 – 15.00", "Çekmeköy"),
+          S(24, "Perşembe", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(26, "Cumartesi", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(29, "Salı", "12.00 – 15.00", "Suadiye Tanıtım Evi"),
+          S(29, "Salı", "19.00 – 21.00", "Suadiye Tanıtım Evi")
         ]
       },
       {
         city: "İstanbul Anadolu 2",
-        region: "Şile · Pendik · Tuzla · Online",
+        region: "Şile · Pendik · Tuzla · Kurtköy · Zoom",
         formUrl: "https://forms.gle/yEos1Aw99VQCKBSi9",
         sessions: [
-          S(9, "Pazartesi", "12.00 – 14.00", "Şile Çakıl Coffee"),
-          S(11, "Çarşamba", "12.00 – 14.00", "Pendik – Yenişehir Mado"),
-          S(11, "Çarşamba", "21.00 – 22.00", "Online"),
-          S(13, "Cuma", "12.00 – 14.00", "Chocolabs – Tuzla"),
-          S(16, "Pazartesi", "12.00 – 14.00", "Şile Çakıl Coffee"),
-          S(18, "Çarşamba", "12.00 – 14.00", "Pendik – Yenişehir Mado"),
-          S(20, "Cuma", "12.00 – 14.00", "Chocolabs – Tuzla"),
-          S(23, "Pazartesi", "12.00 – 14.00", "Şile Çakıl Coffee"),
-          S(25, "Çarşamba", "12.00 – 14.00", "Pendik – Yenişehir Mado"),
-          S(27, "Cuma", "12.00 – 14.00", "Chocolabs – Tuzla")
+          S(7, "Pazartesi", "12.00 – 14.00", "Şile"),
+          S(8, "Salı", "21.00", "Online · Zoom"),
+          S(9, "Çarşamba", "12.00 – 14.00", "Pendik"),
+          S(11, "Cuma", "12.00 – 14.00", "Tuzla"),
+          S(16, "Çarşamba", "12.00 – 14.00", "Kurtköy"),
+          S(18, "Cuma", "12.00 – 14.00", "Tuzla"),
+          S(21, "Pazartesi", "12.00 – 14.00", "Şile"),
+          S(21, "Pazartesi", "21.00", "Online · Zoom"),
+          S(23, "Çarşamba", "12.00 – 14.00", "Pendik"),
+          S(25, "Cuma", "12.00 – 14.00", "Tuzla"),
+          S(28, "Pazartesi", "12.00 – 14.00", "Şile"),
+          S(30, "Çarşamba", "12.00 – 14.00", "Kurtköy")
         ]
       },
       {
@@ -200,90 +212,92 @@ window.THERMOMIX_CONFIG = {
         region: "Levent Tanıtım Evi · DOOR Maslak · Zoom",
         formUrl: "https://forms.gle/yyf66nagbZx8LiXK8",
         sessions: [
-          S(2, "Pazartesi", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(3, "Salı", "12.00 – 16.00", "DOOR Maslak"),
-          S(4, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(5, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(5, "Perşembe", "20.30 – 22.00", "Online · Zoom", "Online Tanıtım Atölyesi"),
-          S(6, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(9, "Pazartesi", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(10, "Salı", "12.00 – 16.00", "DOOR Maslak"),
-          S(11, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(12, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(13, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi", "Kahvaltı Lezzetleri"),
-          S(14, "Cumartesi", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(16, "Pazartesi", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(17, "Salı", "12.00 – 16.00", "DOOR Maslak"),
-          S(18, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi", "TM7 ile Pizza Atölyesi"),
-          S(19, "Perşembe", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(20, "Cuma", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(23, "Pazartesi", "14.00 – 17.00", "Levent Tanıtım Evi"),
-          S(24, "Salı", "12.00 – 16.00", "DOOR Maslak"),
-          S(25, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi", "Sushi Atölyesi"),
-          S(26, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(27, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(28, "Cumartesi", "12.00 – 16.00", "Levent Tanıtım Evi"),
-          S(30, "Pazartesi", "14.00 – 17.00", "Levent Tanıtım Evi")
+          S(2, "Çarşamba", "14.00 – 16.00", "Levent Tanıtım Evi"),
+          S(3, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(4, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(7, "Pazartesi", "14.00 – 16.00", "Levent Tanıtım Evi"),
+          S(9, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(10, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(11, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(12, "Cumartesi", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(14, "Pazartesi", "14.00 – 16.00", "Levent Tanıtım Evi"),
+          S(15, "Salı", "12.00 – 16.00", "DOOR Maslak"),
+          S(16, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi", "Yılbaşı Kokteylleri"),
+          S(16, "Çarşamba", "20.30 – 22.00", "Online · Zoom"),
+          S(17, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(18, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(19, "Cumartesi", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(21, "Pazartesi", "14.00 – 16.00", "Levent Tanıtım Evi"),
+          S(22, "Salı", "12.00 – 16.00", "DOOR Maslak"),
+          S(23, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(23, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi", "Yılbaşı Cookieleri"),
+          S(24, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(25, "Cuma", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(26, "Cumartesi", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(28, "Pazartesi", "14.00 – 16.00", "Levent Tanıtım Evi"),
+          S(30, "Çarşamba", "12.00 – 16.00", "Levent Tanıtım Evi"),
+          S(31, "Perşembe", "12.00 – 16.00", "Levent Tanıtım Evi")
         ]
       },
       {
         city: "İstanbul Avrupa 2",
-        region: "Bahçeşehir · Başakşehir · Beylikdüzü · Bayrampaşa · Silivri · Büyükçekmece",
+        region: "Bahçeşehir Tanıtım Evi · Beylikdüzü · Başakşehir · Silivri · Bayrampaşa · Büyükçekmece · Zoom",
         formUrl: "https://forms.gle/MjeYeWWxD6rUk49w9",
         sessions: [
-          S(2, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
-          S(3, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Vegan Lezzetler Atölyesi"),
-          S(4, "Çarşamba", "12.00 – 15.00", "Başakşehir"),
-          S(5, "Perşembe", "12.00 – 15.00", "Beylikdüzü"),
-          S(5, "Perşembe", "19.00 – 21.00", "Bahçeşehir Tanıtım Evi"),
-          S(6, "Cuma", "14.00 – 16.00", "Bahçeşehir Tanıtım Evi", "Thermomix ile Kahve ve Kahve Yanı Lezzetler"),
-          S(9, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
-          S(10, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(11, "Çarşamba", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(12, "Perşembe", "12.00 – 15.00", "Bayrampaşa"),
-          S(12, "Perşembe", "20.30 – 22.00", "Online · Zoom", "Online Tanıtım Atölyesi"),
-          S(13, "Cuma", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(16, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
-          S(17, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Minik Şeflerle Pizza ve Çikolatalı Lezzetler"),
-          S(17, "Salı", "19.00 – 21.00", "Bahçeşehir Tanıtım Evi"),
-          S(18, "Çarşamba", "12.00 – 15.00", "Silivri"),
-          S(19, "Perşembe", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Börek Atölyesi"),
-          S(20, "Cuma", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(21, "Cumartesi", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(23, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
-          S(24, "Salı", "12.00 – 15.00", "Büyükçekmece"),
-          S(25, "Çarşamba", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Taze Makarna Atölyesi"),
-          S(25, "Çarşamba", "19.00 – 21.00", "Bahçeşehir Tanıtım Evi"),
-          S(26, "Perşembe", "12.00 – 15.00", "Beylikdüzü"),
-          S(27, "Cuma", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(28, "Cumartesi", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
-          S(29, "Pazar", "12.00 – 15.00", "Levent Tanıtım Evi", "İşitme Engelliler için Tadım & Tanıtım Atölyesi")
+          S(1, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(2, "Çarşamba", "12.00 – 15.00", "Beylikdüzü"),
+          S(3, "Perşembe", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Rulo Pasta ve Ekler Yapımı"),
+          S(5, "Cumartesi", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(7, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
+          S(7, "Pazartesi", "19.00 – 21.00", "Bahçeşehir Tanıtım Evi"),
+          S(8, "Salı", "12.00 – 15.00", "Başakşehir"),
+          S(9, "Çarşamba", "16.00 – 19.00", "Bahçeşehir Tanıtım Evi"),
+          S(9, "Çarşamba", "20.30 – 22.00", "Online · Zoom"),
+          S(10, "Perşembe", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Kandil Simidi ve Helva Yapımı"),
+          S(11, "Cuma", "12.00 – 15.00", "Silivri"),
+          S(12, "Cumartesi", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(14, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
+          S(15, "Salı", "12.00 – 15.00", "Bayrampaşa"),
+          S(17, "Perşembe", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Arap Mutfağından Lezzetler"),
+          S(17, "Perşembe", "19.00 – 21.00", "Beylikdüzü"),
+          S(18, "Cuma", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(21, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
+          S(22, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Yeni Yıl Kurabiyeleri ve Kurabiye Evi Yapımı"),
+          S(22, "Salı", "19.00 – 21.00", "Başakşehir"),
+          S(23, "Çarşamba", "12.00 – 15.00", "Büyükçekmece"),
+          S(24, "Perşembe", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi", "Çikolata Yapımı"),
+          S(25, "Cuma", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(26, "Cumartesi", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi"),
+          S(28, "Pazartesi", "13.00 – 16.00", "Bahçeşehir Tanıtım Evi"),
+          S(29, "Salı", "12.00 – 15.00", "Bahçeşehir Tanıtım Evi")
         ]
       },
       {
         city: "İstanbul Avrupa 3",
-        region: "Fatih · Arnavutköy · Bakırköy · Küçükçekmece · Bağcılar · Bahçelievler",
+        region: "Fatih · Arnavutköy · Bakırköy · Küçükçekmece · Bağcılar · Bahçelievler · Online",
         formUrl: "https://forms.gle/FPQtpfmvnspW3QQt7",
         sessions: [
-          S(2, "Pazartesi", "13.00 – 15.00", "Fatih"),
-          S(3, "Salı", "15.00 – 17.00", "Arnavutköy"),
-          S(4, "Çarşamba", "12.00 – 14.00", "Bakırköy"),
-          S(5, "Perşembe", "12.00 – 14.00", "Küçükçekmece"),
-          S(7, "Cumartesi", "12.00 – 14.00", "Bağcılar"),
-          S(9, "Pazartesi", "13.00 – 15.00", "Fatih"),
-          S(11, "Çarşamba", "12.00 – 14.00", "Bahçelievler"),
-          S(12, "Perşembe", "12.00 – 14.00", "Bağcılar"),
-          S(14, "Cumartesi", "12.00 – 14.00", "Arnavutköy"),
-          S(16, "Pazartesi", "13.00 – 15.00", "Fatih"),
-          S(17, "Salı", "15.00 – 17.00", "Arnavutköy"),
-          S(18, "Çarşamba", "12.00 – 14.00", "Bakırköy"),
-          S(18, "Çarşamba", "20.30 – 22.00", "Online", "Online Tanıtım Atölyesi"),
-          S(19, "Perşembe", "12.00 – 14.00", "Küçükçekmece"),
-          S(23, "Pazartesi", "13.00 – 15.00", "Fatih"),
-          S(24, "Salı", "15.00 – 17.00", "Arnavutköy"),
-          S(25, "Çarşamba", "12.00 – 14.00", "Bahçelievler"),
-          S(26, "Perşembe", "12.00 – 14.00", "Bağcılar"),
-          S(28, "Cumartesi", "12.00 – 14.00", "Bahçelievler")
+          S(2, "Çarşamba", "12.00 – 14.00", "Bakırköy"),
+          S(3, "Perşembe", "12.00 – 14.00", "Küçükçekmece"),
+          S(7, "Pazartesi", "12.00 – 14.00", "Fatih"),
+          S(8, "Salı", "15.00 – 17.00", "Arnavutköy"),
+          S(9, "Çarşamba", "12.00 – 14.00", "Bahçelievler"),
+          S(10, "Perşembe", "12.00 – 14.00", "Bağcılar"),
+          S(12, "Cumartesi", "12.00 – 14.00", "Bağcılar"),
+          S(14, "Pazartesi", "12.00 – 14.00", "Fatih"),
+          S(15, "Salı", "15.00 – 17.00", "Arnavutköy"),
+          S(16, "Çarşamba", "12.00 – 14.00", "Bakırköy"),
+          S(17, "Perşembe", "12.00 – 14.00", "Küçükçekmece"),
+          S(21, "Pazartesi", "12.00 – 14.00", "Fatih"),
+          S(22, "Salı", "15.00 – 17.00", "Arnavutköy"),
+          S(23, "Çarşamba", "12.00 – 14.00", "Bahçelievler"),
+          S(23, "Çarşamba", "20.30 – 22.00", "Online"),
+          S(24, "Perşembe", "12.00 – 14.00", "Bağcılar"),
+          S(26, "Cumartesi", "12.00 – 14.00", "Bahçelievler"),
+          S(28, "Pazartesi", "12.00 – 14.00", "Fatih"),
+          S(29, "Salı", "15.00 – 17.00", "Arnavutköy"),
+          S(30, "Çarşamba", "12.00 – 14.00", "Bakırköy"),
+          S(31, "Perşembe", "12.00 – 14.00", "Küçükçekmece")
         ]
       },
       {
@@ -291,58 +305,70 @@ window.THERMOMIX_CONFIG = {
         region: "Ankara Tanıtım Evi · Ümitköy · Macunköy",
         formUrl: "https://forms.gle/aziYgUMWdVrRwe8y8",
         sessions: [
-          S(7, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(10, "Salı", "12.00 – 14.00", "Ankara Tanıtım Evi"),
-          S(12, "Perşembe", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(14, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(17, "Salı", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(18, "Çarşamba", "12.00 – 14.00", "Ümitköy Cremama Coffee"),
-          S(19, "Perşembe", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(20, "Cuma", "19.00 – 21.00", "Ankara Tanıtım Evi"),
-          S(21, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi"),
-          S(24, "Salı", "12.00 – 14.00", "Ankara Tanıtım Evi"),
-          S(25, "Çarşamba", "12.00 – 14.00", "Macunköy Lady Desert & Drink"),
-          S(28, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi")
+          S(5, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi"),
+          S(8, "Salı", "13.00 – 15.00", "Ankara Tanıtım Evi"),
+          S(10, "Perşembe", "19.00 – 21.00", "Ankara Tanıtım Evi", "Aromatik Bitki Çayları"),
+          S(12, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi", "Profesyonel Pasta Atölyesi"),
+          S(15, "Salı", "13.00 – 15.00", "Ankara Tanıtım Evi"),
+          S(16, "Çarşamba", "12.00 – 14.00", "Cremama Coffee Ümitköy"),
+          S(17, "Perşembe", "13.00 – 15.00", "Ankara Tanıtım Evi", "Ev Yemekleri Atölyesi"),
+          S(19, "Cumartesi", "13.00 – 15.00", "Ankara Tanıtım Evi"),
+          S(22, "Salı", "12.00 – 14.00", "Ankara Tanıtım Evi", "Pizza ve Sufle Atölyesi"),
+          S(23, "Çarşamba", "12.00 – 14.00", "Lady Drink & Desert Macunköy"),
+          S(24, "Perşembe", "19.00 – 21.00", "Ankara Tanıtım Evi", "Makarna Atölyesi"),
+          S(26, "Cumartesi", "14.00 – 16.00", "Ankara Tanıtım Evi")
         ]
       },
       {
-        city: "İzmir",
-        region: "Alsancak · Karşıyaka · Gaziemir · Narlıdere · Bornova · Online",
+        city: "İzmir ve Ege",
+        region: "İzmir Tanıtım Evi · Gaziemir · Narlıdere · Karşıyaka · Urla · Manisa · Denizli · Aydın · Fethiye · Online",
         formUrl: "https://forms.gle/apMTrW84eqKrAJrt9",
         sessions: [
-          S(4, "Çarşamba", "14.00", "Gaziemir Tanıtım Atölyesi"),
-          S(4, "Çarşamba", "21.00", "Online Tanıtım Atölyesi"),
-          S(5, "Perşembe", "15.00", "Alsancak Tanıtım Atölyesi"),
-          S(10, "Salı", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(12, "Perşembe", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(12, "Perşembe", "13.00", "Karşıyaka Tanıtım Atölyesi"),
-          S(17, "Salı", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(18, "Çarşamba", "14.00", "Narlıdere Tanıtım Atölyesi"),
-          S(18, "Çarşamba", "21.00", "Online Tanıtım Atölyesi"),
-          S(19, "Perşembe", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(19, "Perşembe", "13.00", "Karşıyaka Tanıtım Atölyesi"),
-          S(20, "Cuma", "14.00", "Alsancak", "Mezeler Atölyesi"),
-          S(24, "Salı", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(25, "Çarşamba", "12.00", "Bornova Tanıtım Atölyesi"),
-          S(25, "Çarşamba", "14.00", "Gaziemir Tanıtım Atölyesi"),
-          S(25, "Çarşamba", "21.00", "Online Tanıtım Atölyesi"),
-          S(26, "Perşembe", "12.30", "Alsancak Tanıtım Atölyesi"),
-          S(26, "Perşembe", "13.00", "Karşıyaka Tanıtım Atölyesi")
+          S(2, "Çarşamba", "21.00 – 22.30", "Online"),
+          S(3, "Perşembe", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(8, "Salı", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(8, "Salı", "13.00 – 16.00", "Gaziemir"),
+          S(8, "Salı", "18.00 – 21.00", "Manisa Güzelyurt"),
+          S(9, "Çarşamba", "13.00 – 16.00", "Narlıdere"),
+          S(9, "Çarşamba", "21.00 – 22.30", "Online"),
+          S(10, "Perşembe", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(10, "Perşembe", "14.30 – 17.30", "Karşıyaka"),
+          S(12, "Cumartesi", "14.00 – 17.00", "Manisa Akhisar"),
+          S(15, "Salı", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(16, "Çarşamba", "21.00 – 22.30", "Online"),
+          S(17, "Perşembe", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(17, "Perşembe", "14.30 – 17.30", "Karşıyaka"),
+          S(22, "Salı", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(22, "Salı", "13.00 – 16.00", "Urla"),
+          S(22, "Salı", "19.00 – 22.00", "Manisa Karaali"),
+          S(23, "Çarşamba", "14.00 – 17.00", "Fethiye"),
+          S(23, "Çarşamba", "21.00 – 22.30", "Online"),
+          S(24, "Perşembe", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(24, "Perşembe", "13.00 – 16.00", "Denizli"),
+          S(24, "Perşembe", "14.30 – 17.30", "Karşıyaka"),
+          S(28, "Pazartesi", "12.00 – 15.00", "Aydın"),
+          S(29, "Salı", "12.30 – 15.30", "İzmir Alsancak Tanıtım Evi"),
+          S(29, "Salı", "13.00 – 16.00", "Gaziemir"),
+          S(29, "Salı", "18.00 – 21.00", "Manisa Güzelyurt"),
+          S(30, "Çarşamba", "21.00 – 22.30", "Online")
         ]
       },
       {
         city: "Antalya",
-        region: "Antalya Tanıtım Evi",
+        region: "Antalya Tanıtım Evi · Manavgat",
         formUrl: "https://forms.gle/PjJrenFSJLKz5fLUA",
         sessions: [
-          S(4, "Çarşamba", "13.00 – 16.00", "Antalya Tanıtım Evi", "Pizza Atölyesi"),
-          S(10, "Salı", "13.00 – 16.00", "Antalya Tanıtım Evi", "Salata ve Mezeler Atölyesi"),
-          S(11, "Çarşamba", "13.00 – 16.00", "Antalya Tanıtım Evi"),
-          S(12, "Perşembe", "13.00 – 16.00", "Antalya Tanıtım Evi", "Kış Çorbaları Atölyesi"),
-          S(13, "Cuma", "13.00 – 16.00", "Antalya Tanıtım Evi"),
-          S(19, "Perşembe", "13.00 – 16.00", "Antalya Tanıtım Evi"),
-          S(20, "Cuma", "13.00 – 16.00", "Antalya Tanıtım Evi", "Makarna Atölyesi"),
-          S(24, "Salı", "13.00 – 16.00", "Antalya Tanıtım Evi")
+          S(4, "Cuma", "13.00 – 16.00", "Antalya Tanıtım Evi"),
+          S(8, "Salı", "13.00 – 16.00", "Antalya Tanıtım Evi", "Ekmek ve Salatalar"),
+          S(9, "Çarşamba", "13.00 – 16.00", "Antalya Tanıtım Evi"),
+          S(10, "Perşembe", "13.00 – 16.00", "Antalya Tanıtım Evi", "Yılbaşı Mezeleri"),
+          S(11, "Cuma", "13.00 – 16.00", "Manavgat"),
+          S(15, "Salı", "13.00 – 16.00", "Antalya Tanıtım Evi", "Uzak Doğu Lezzetleri"),
+          S(15, "Salı", "20.00 – 22.00", "Antalya Tanıtım Evi"),
+          S(18, "Cuma", "13.00 – 16.00", "Antalya Tanıtım Evi", "Yılbaşı Kurabiyeleri"),
+          S(23, "Çarşamba", "13.00 – 16.00", "Antalya Tanıtım Evi", "Glutensiz Tatlılar"),
+          S(24, "Perşembe", "13.00 – 16.00", "Antalya Tanıtım Evi"),
+          S(26, "Cumartesi", "13.00 – 16.00", "Antalya Tanıtım Evi")
         ]
       },
       {
@@ -350,36 +376,38 @@ window.THERMOMIX_CONFIG = {
         region: "Adana",
         formUrl: "https://forms.gle/yjymvuvP9xZZhTsJ7",
         sessions: [
-          S(5, "Perşembe", "13.00 – 15.00", "Adana"),
-          S(7, "Cumartesi", "13.00 – 15.00", "Adana"),
-          S(12, "Perşembe", "13.00 – 15.00", "Adana"),
-          S(19, "Perşembe", "13.00 – 15.00", "Adana"),
-          S(25, "Çarşamba", "13.00 – 15.00", "Adana")
+          S(9, "Çarşamba", "14.00 – 16.00", "Adana", "Makarna Yapımı"),
+          S(16, "Çarşamba", "14.00 – 16.00", "Adana"),
+          S(23, "Çarşamba", "13.00 – 15.00", "Adana"),
+          S(30, "Çarşamba", "14.00 – 16.00", "Adana")
         ]
       },
       {
         city: "Bursa",
-        region: "Bursa · Karacabey · Gemlik · Mudanya · Balıkesir",
-        formUrl: "https://forms.gle/zF7ASjwjgEhDxLnT8",
+        region: "Yıldırım · Özlüce · Karacabey · Orhangazi · Gemlik · Mudanya · İnegöl",
+        formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdgwIpQmPUC4nBVO2tmLkZH_BwfrapGUEx6a-bY4gLwQGXm4g/viewform",
         sessions: [
-          S(10, "Salı", "13.00 – 16.00", "Karacabey – Kafe"),
-          S(16, "Pazartesi", "13.00 – 16.00", "Sembol Ocakbaşı Restaurant"),
-          S(17, "Salı", "13.00 – 16.00", "Gemlik – Kafe"),
-          S(18, "Çarşamba", "13.00 – 16.00", "Millet Mahallesi – Kafe"),
-          S(20, "Cuma", "13.00 – 16.00", "Balıkesir – Kafe"),
-          S(25, "Çarşamba", "13.00 – 16.00", "Mudanya Kafe")
+          S(2, "Çarşamba", "13.00 – 15.00", "Yıldırım – Kafe"),
+          S(3, "Perşembe", "13.00 – 15.00", "Özlüce Kafe"),
+          S(8, "Salı", "13.00 – 15.00", "Karacabey"),
+          S(11, "Cuma", "13.00 – 15.00", "Orhangazi Kafe"),
+          S(15, "Salı", "13.00 – 15.00", "Gemlik Kafe"),
+          S(16, "Çarşamba", "13.00 – 15.00", "Mudanya Kafe"),
+          S(17, "Perşembe", "13.00 – 15.00", "Millet Mahallesi"),
+          S(22, "Salı", "13.00 – 15.00", "İnegöl Kafe")
         ]
       },
       {
         city: "Kocaeli",
-        region: "Başiskele · İzmit · Çayırova",
-        formUrl: "https://forms.gle/zF7ASjwjgEhDxLnT8",
+        region: "İzmit · Mutlukent · Bayramoğlu",
+        formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeCsdggkuOy8Tgxm7sMClxyDsFHGVf5yJjZzOU-fIUGQS_EMQ/viewform",
         sessions: [
-          S(10, "Salı", "12.00 – 14.00", "Başiskele – İskele Naila Cafe"),
-          S(12, "Perşembe", "12.00 – 14.00", "İzmit – Caffe Negra"),
-          S(17, "Salı", "19.00 – 21.00", "Mutlukent Çayırova – Elite Mutfak"),
-          S(19, "Perşembe", "12.00 – 14.00", "İzmit – Caffe Negra"),
-          S(24, "Salı", "12.00 – 14.00", "Başiskele – Monia Cafe")
+          S(8, "Salı", "12.00 – 14.00", "Kocaeli / Mutlukent"),
+          S(10, "Perşembe", "12.00 – 14.00", "İzmit"),
+          S(17, "Perşembe", "12.00 – 14.00", "İzmit"),
+          S(22, "Salı", "12.00 – 14.00", "Kocaeli / Bayramoğlu"),
+          S(24, "Perşembe", "12.00 – 14.00", "İzmit"),
+          S(29, "Salı", "12.00 – 14.00", "Kocaeli / Mutlukent")
         ]
       },
       {
@@ -387,109 +415,101 @@ window.THERMOMIX_CONFIG = {
         region: "Mihrimah Kahve · Zoom",
         formUrl: "https://forms.gle/rK765FN4tkLwA7tn6",
         sessions: [
-          S(3, "Salı", "20.00 – 22.00", "Online · Zoom"),
-          S(4, "Çarşamba", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Fit Lezzetler Atölyesi"),
-          S(6, "Cuma", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Ekşi Maya Ekmek Atölyesi"),
-          S(6, "Cuma", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Arabaşı Atölyesi"),
-          S(9, "Pazartesi", "20.00 – 22.00", "Online · Zoom", "Ana Yemekler Atölyesi"),
-          S(10, "Salı", "20.00 – 22.00", "Online · Zoom"),
-          S(13, "Cuma", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Tatlıdan Makarnaya Lezzet Atölyesi"),
-          S(16, "Pazartesi", "20.00 – 22.00", "Online · Zoom"),
-          S(17, "Salı", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Tatlı Atölyesi"),
-          S(17, "Salı", "20.00 – 22.00", "Online · Zoom"),
-          S(19, "Perşembe", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Pilav Atölyesi"),
-          S(20, "Cuma", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Ekmek Üstü Lezzetler Atölyesi"),
-          S(24, "Salı", "20.00 – 22.00", "Online · Zoom"),
-          S(27, "Cuma", "19.00 – 21.00", "Kayseri Mihrimah Kahve"),
-          S(28, "Cumartesi", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Ketojenik Beslenme Atölyesi")
+          S(7, "Pazartesi", "20.00 – 22.00", "Online · Zoom"),
+          S(10, "Perşembe", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Gün Tabağı Atölyesi"),
+          S(11, "Cuma", "13.30 – 15.00", "Kayseri Mihrimah Kahve", "İtalyan Lezzetleri Atölyesi"),
+          S(12, "Cumartesi", "13.30 – 15.00", "Kayseri Mihrimah Kahve"),
+          S(15, "Salı", "20.00 – 22.00", "Kayseri Mihrimah Kahve"),
+          S(15, "Salı", "20.00 – 22.00", "Online · Zoom"),
+          S(16, "Çarşamba", "13.30 – 15.30", "Kayseri Mihrimah Kahve"),
+          S(16, "Çarşamba", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Kahve Molası Lezzetleri"),
+          S(18, "Cuma", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Ortadoğu Lezzetleri Atölyesi"),
+          S(19, "Cumartesi", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Dünya Mutfağı Atölyesi"),
+          S(22, "Salı", "20.00 – 22.00", "Online · Zoom"),
+          S(23, "Çarşamba", "13.30 – 15.30", "Kayseri Mihrimah Kahve", "Thermomix 3 Kat 1 Menü Atölyesi"),
+          S(25, "Cuma", "20.00 – 22.00", "Kayseri Mihrimah Kahve", "Zamansız Lezzetler Atölyesi"),
+          S(29, "Salı", "20.00 – 22.00", "Online · Zoom")
         ]
       },
       {
         city: "Konya",
-        region: "Konya Tanıtım Evi · Zoom",
+        region: "Konya Tanıtım Evi · Selçuklu · Zoom",
         formUrl: "https://forms.gle/shNbeoq1nRLoAZB1A",
         sessions: [
-          S(3, "Salı", "14.00", "Konya Tanıtım Evi", "Glutensiz"),
-          S(4, "Çarşamba", "18.00", "Konya Tanıtım Evi", "Sıcak Yemekler"),
-          S(5, "Perşembe", "12.00", "Konya Tanıtım Evi"),
-          S(5, "Perşembe", "20.00", "Zoom", "Online Tanıtım"),
-          S(7, "Cumartesi", "13.30", "Konya Tanıtım Evi", "Ekmek Atölyesi"),
-          S(8, "Pazar", "14.00", "Konya Tanıtım Evi"),
-          S(12, "Perşembe", "12.00", "Konya Tanıtım Evi"),
-          S(13, "Cuma", "19.00", "Konya Tanıtım Evi"),
-          S(15, "Pazar", "14.00", "Konya Tanıtım Evi"),
-          S(17, "Salı", "13.30", "Konya Tanıtım Evi", "Fast Food Atölyesi"),
-          S(18, "Çarşamba", "13.00", "Konya Tanıtım Evi", "Kore Yemekleri"),
-          S(19, "Perşembe", "13.00", "Konya Tanıtım Evi", "Pizza Atölyesi"),
-          S(21, "Cumartesi", "18.00", "Konya Tanıtım Evi", "Balık Atölyesi"),
-          S(24, "Salı", "13.00", "Konya Tanıtım Evi", "Diyet Tarifler"),
-          S(25, "Çarşamba", "18.00", "Konya Tanıtım Evi", "Makarna Atölyesi"),
-          S(26, "Perşembe", "13.00", "Konya Tanıtım Evi", "İtalyan Lezzetleri"),
-          S(26, "Perşembe", "20.00", "Zoom", "Online Tanıtım"),
-          S(27, "Cuma", "15.00", "Konya Tanıtım Evi", "Beş Çayı Atölyesi"),
-          S(28, "Cumartesi", "13.00", "Konya Tanıtım Evi")
+          S(2, "Çarşamba", "14.00", "Konya Tanıtım Evi"),
+          S(3, "Perşembe", "13.00", "Konya Tanıtım Evi"),
+          S(4, "Cuma", "12.00", "Konya Tanıtım Evi"),
+          S(5, "Cumartesi", "14.00", "Konya Tanıtım Evi"),
+          S(8, "Salı", "12.00", "Konya Tanıtım Evi"),
+          S(9, "Çarşamba", "13.00", "Selçuklu / Yazır"),
+          S(10, "Perşembe", "19.00", "Konya Tanıtım Evi"),
+          S(11, "Cuma", "18.00", "Konya Tanıtım Evi", "Balık Atölyesi"),
+          S(15, "Salı", "13.00", "Konya Tanıtım Evi", "Pilav Atölyesi"),
+          S(17, "Perşembe", "17.00", "Konya Tanıtım Evi"),
+          S(18, "Cuma", "13.00", "Konya Tanıtım Evi"),
+          S(18, "Cuma", "20.00", "Online · Zoom"),
+          S(19, "Cumartesi", "14.00", "Konya Tanıtım Evi"),
+          S(22, "Salı", "13.00", "Konya Tanıtım Evi", "Yeni Yıl Sofrası"),
+          S(23, "Çarşamba", "13.00", "Konya Tanıtım Evi", "İçli Köfte Atölyesi"),
+          S(25, "Cuma", "13.00", "Konya Tanıtım Evi"),
+          S(25, "Cuma", "20.00", "Online · Zoom"),
+          S(29, "Salı", "13.00", "Konya Tanıtım Evi")
         ]
       },
       {
-        city: "Manisa",
-        region: "Güzelyurt",
-        formUrl: "https://forms.gle/zF7ASjwjgEhDxLnT8",
+        city: "Karaman",
+        region: "Karaman",
+        formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdm6V78OBORWfXGrPqBwVHbHGj3Y3ljIrAp7wL-_FXU88w3cw/viewform",
         sessions: [
-          S(10, "Salı", "18.00", "Manisa Güzelyurt Tanıtım Atölyesi"),
-          S(17, "Salı", "18.00", "Manisa Güzelyurt Tanıtım Atölyesi")
+          S(16, "Çarşamba", "13.00", "Karaman")
         ]
       },
       {
         city: "Diğer İller",
-        region: "Aksaray · Mersin · Eskişehir · Elazığ · Sakarya · Gaziantep · Karaman · Akhisar · Nevşehir · Denizli · Aydın · Muğla · Osmaniye · Hatay · Kırşehir",
+        region: "Eskişehir · Balıkesir · Elazığ · Sakarya · Lüleburgaz · Sivas · Kırşehir · Gaziantep · Yalova · Osmaniye · Edremit · Nevşehir · Mersin · Hatay",
         formUrl: "https://forms.gle/zF7ASjwjgEhDxLnT8",
         sessions: [
-          S(6, "Cuma", "13.00", "Aksaray"),
-          S(10, "Salı", "14.00 – 16.00", "Mersin"),
-          S(11, "Çarşamba", "13.00 – 15.00", "Eskişehir"),
-          S(12, "Perşembe", "12.30 – 15.30", "Yamaç Cafe"),
-          S(16, "Pazartesi", "13.00 – 15.00", "Elazığ – Harput Dibek Kahve"),
-          S(17, "Salı", "12.00", "Sakarya"),
-          S(17, "Salı", "13.00 – 15.00", "Gaziantep"),
-          S(20, "Cuma", "13.00", "Karaman"),
-          S(20, "Cuma", "13.00 – 15.00", "Doku Cafe"),
-          S(21, "Cumartesi", "14.00", "Akhisar"),
-          S(21, "Cumartesi", "13.30 – 15.30", "Nevşehir – Nevada Coffee"),
-          S(23, "Pazartesi", "12.00", "Aydın"),
-          S(23, "Pazartesi", "18.00", "Denizli"),
-          S(24, "Salı", "13.00", "Fethiye"),
-          S(24, "Salı", "14.00 – 16.00", "Osmaniye"),
-          S(24, "Salı", "19.00", "Muğla Dalaman"),
-          S(26, "Perşembe", "13.00 – 15.00", "Hatay"),
-          S(27, "Cuma", "13.00 – 15.00", "Kırşehir – Afife Sanat Atölyesi"),
-          S(28, "Cumartesi", "12.00", "Sakarya")
+          S(9, "Çarşamba", "13.00 – 15.00", "Eskişehir"),
+          S(10, "Perşembe", "13.00 – 15.00", "Balıkesir Komünite Kafe"),
+          S(12, "Cumartesi", "14.00 – 16.00", "Elazığ"),
+          S(15, "Salı", "12.00 – 15.00", "Sakarya"),
+          S(16, "Çarşamba", "13.00 – 15.00", "Lüleburgaz"),
+          S(17, "Perşembe", "12.30 – 15.30", "Sivas Yamaç Cafe"),
+          S(18, "Cuma", "13.00 – 15.00", "Kırşehir Afife Sanat Atölyesi"),
+          S(19, "Cumartesi", "14.00 – 16.00", "Gaziantep"),
+          S(19, "Cumartesi", "18.00 – 20.00", "Yalova"),
+          S(22, "Salı", "14.00 – 16.00", "Osmaniye"),
+          S(24, "Perşembe", "13.00 – 15.00", "Edremit"),
+          S(24, "Perşembe", "13.30 – 15.30", "Nevşehir Nevada Coffee"),
+          S(25, "Cuma", "15.00 – 17.00", "Mersin"),
+          S(26, "Cumartesi", "14.00 – 16.00", "Hatay")
         ]
       },
       {
         city: "Online Tanıtım",
         region: "Türkiye Geneli · Zoom",
         formUrl: "https://thermomix.vorwerk.com.tr/pages/tm7-book-a-demo#form",
-        ctaLabel: "Online Tanıtım Talep Et",
-        info: "Bulunduğunuz şehirden ücretsiz TM7 tanıtımına katılın; cihazı, Cookidoo®'yu ve Kasım kampanyasını canlı olarak keşfedin. Dilerseniz bana WhatsApp'tan yazın, size özel bir Zoom tanıtımı planlayalım."
+        ctaLabel: "Vorwerk'ten tanıtım talep et",
+        info: "Bulunduğunuz yerden ücretsiz TM7 tanıtımına katılın; cihazı, Cookidoo®'yu ve Aralık kampanyasını canlı olarak görün. Dilerseniz bana WhatsApp'tan yazın, size özel bir Zoom tanıtımı planlayalım."
       }
     ]
   },
 
   /* ---- KAMPANYA GERİ SAYIMI ---- */
-  campaignEndsAt: "2026-11-30T23:59:59+03:00",
-  campaignStockNote: "Toplam 2.500 adet TM7 ile sınırlı",
+  campaignEndsAt: "2026-12-31T23:59:59+03:00",
+  campaignStockNote: "Toplam 2.000 adet TM7 ile sınırlı",
 
   /* ---- HIZLI İLETİŞİM FORMU ---- */
   leadForm: {
     enabled: true,
     title: "30 Saniyede Bilgi Alın",
-    sub: "Adınızı ve telefonunuzu bırakın — Karıştırma Kabı kupon kodunu ve size en yakın ücretsiz tanıtım tarihini ileteyim.",
+    sub: "Adınızı ve telefonunuzu bırakın — Aralık kampanyasının kupon kodunu ve size en yakın ücretsiz tanıtım tarihini ileteyim.",
     buttonText: "Bilgi İstiyorum →",
     note: "Bilgileriniz kimseyle paylaşılmaz. Gönder'e bastığınızda WhatsApp hazır mesajla açılır."
   },
 
   /* ---- AYIN KAMPANYALARI & HEDİYELERİ ---- */
-  campaignPeriod: "1 – 30 Kasım 2026 · 2.500 Adetle Sınırlı",
+  campaignPeriod: "1 – 31 Aralık 2026 · 2.000 Adetle Sınırlı",
   campaigns: [
     { icon: "💳", title: "Vade Farksız 9 Taksit: 9.999₺/Ay", desc: "Thermomix® TM7'ye bütçenizi zorlamadan, vade farksız 9 taksitle ayda yaklaşık 9.999₺ ödeyerek sahip olun (toplam 89.990₺).", tag: "ÖNE ÇIKAN FIRSAT" },
     { icon: "🥣", title: "Karıştırma Kabı 15.990₺ Yerine 6.000₺", desc: "1–30 Kasım'da tanıtıma katılıp TM7 alanlara, 15.990₺ değerindeki ikinci Thermomix® Karıştırma Kabı size özel kupon koduyla 6.000₺! (9.990₺ tasarruf)", tag: "İÇİNİZİ ISITAN FIRSAT" },

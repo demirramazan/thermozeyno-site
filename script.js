@@ -38,6 +38,9 @@
       .replace("{ID}", encodeURIComponent(cfg.advisorId || ""));
   }
   $$(".js-store").forEach(function (a) { if (cfg.advisorStoreUrl) external(a, advisorUrl(cfg.advisorStoreUrl)); });
+  $$(".js-shop").forEach(function (a) { if (cfg.shopUrl) external(a, advisorUrl(cfg.shopUrl)); });
+  $$(".js-cookidoo-ios").forEach(function (a) { external(a, cfg.cookidooIosUrl); });
+  $$(".js-cookidoo-android").forEach(function (a) { external(a, cfg.cookidooAndroidUrl); });
 
   /* ---------- Danışman bilgisi, yıl ---------- */
   $$(".js-advisor-id").forEach(function (el) { if (cfg.advisorId) el.textContent = cfg.advisorId; });
@@ -98,6 +101,15 @@
     tick();
     setInterval(tick, 60000);
   }
+
+  /* ---------- Kampanya seçenekleri: afişi değiştir ---------- */
+  var poster = $("#campaign-poster");
+  $$(".choice[data-poster]").forEach(function (btn, _, all) {
+    btn.addEventListener("click", function () {
+      all.forEach(function (b) { var on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      if (poster) { poster.src = btn.getAttribute("data-poster"); poster.alt = btn.getAttribute("data-alt") || poster.alt; }
+    });
+  });
 
   /* ---------- Danışman ID kopyalama ---------- */
   $$(".js-copy-id").forEach(function (btn) {
@@ -279,7 +291,7 @@
       if (problem) { err.textContent = problem; err.hidden = false; return; }
       err.hidden = true;
       if (!waNum) return;
-      var msg = "Merhaba Zeynep Hanım, Thermomix TM7 ve Kasım kampanyası hakkında bilgi almak istiyorum.\nAdım: " + name + "\nTelefonum: " + phone + (city ? "\nŞehrim: " + city : "");
+      var msg = "Merhaba Zeynep Hanım, Thermomix TM7 ve Aralık kampanyası hakkında bilgi almak istiyorum.\nAdım: " + name + "\nTelefonum: " + phone + (city ? "\nŞehrim: " + city : "");
       window.open(waLink(msg), "_blank", "noopener");
       if (window.gtag) window.gtag("event", "form_gonderildi", { form: "hizli_iletisim" });
       form.reset();
