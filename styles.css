@@ -772,3 +772,13 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 .app-links { margin: -6px 0 16px; font-size: .9rem; color: var(--muted); }
 .app-links a { color: var(--brand-600); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Fiyat sayfası ---------- */
+.price-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 24px; }
+.price-facts > div { padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--line); }
+.price-facts span { display: block; font-size: .78rem; color: var(--muted); }
+.price-facts strong { display: block; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.25; }
+.price-facts small { font-size: .78rem; color: var(--muted); }
+.legal-steps { list-style: decimal; padding-left: 22px; display: grid; gap: 8px; }
+.legal-steps li { color: var(--ink-2); }
+@media (max-width: 720px) { .price-facts { grid-template-columns: 1fr; } }
