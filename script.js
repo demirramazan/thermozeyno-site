@@ -503,3 +503,17 @@
     if (c) c.focus({ preventScroll: true });
   }, cp.delayMs || 1500);
 })();
+
+/* SSS: aynı anda tek cevap açık kalsın */
+(function () {
+  var lists = document.querySelectorAll(".faq-list");
+  Array.prototype.forEach.call(lists, function (list) {
+    list.addEventListener("toggle", function (e) {
+      var opened = e.target;
+      if (!opened.open || !opened.classList.contains("faq")) return;
+      Array.prototype.forEach.call(list.querySelectorAll("details.faq[open]"), function (d) {
+        if (d !== opened) d.open = false;
+      });
+    }, true);
+  });
+})();
