@@ -46,7 +46,8 @@ window.THERMOMIX_CONFIG = {
         "KDV dahil · ücretsiz kargo"
       ],
       details: "Kampanya 1 – 31 Aralık 2026 tarihleri arasında geçerlidir. Bağımsız Thermomix® danışmanlarının tanıtımlarından en az birine katılıp aynı tarihlerde Thermomix® TM7 satın alanlar iki seçenekten birini tercih eder: Termal Servis Kâsesi ve +3 Yıl Garanti (12.780 ₺ yerine kuponla 990 ₺) ya da TM7 Spatula, Bıçak Kapağı ve Soyucu ile +3 Yıl Garanti (12.970 ₺ yerine kuponla 990 ₺). TM7 vade farksız 6 taksitle 89.990 ₺'dir. Daha önce yıllık Cookidoo® aboneliği almamış hesaplara 3 aylık Cookidoo® üyeliği ücretsizdir. Kampanya toplam 2.000 adet TM7 ile sınırlıdır, başka kampanyalarla birleştirilemez.",
-      url: "https://thermomix.vorwerk.com.tr/products/thermomix-tm7?ref={REF}"
+      /* Vorwerk Aralık 2026'da ürün adresini "thermomix®-tm7" yaptı (® = %C2%AE); eski /products/thermomix-tm7 404 */
+      url: "https://thermomix.vorwerk.com.tr/products/thermomix%C2%AE-tm7?ref={REF}"
     }
   ],
 
